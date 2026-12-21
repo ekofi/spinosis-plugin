@@ -37,4 +37,4 @@ A Spinosis account with an active subscription. See [pricing](https://spinosis.c
 
 ## Support
 
-Privacy: https://spinosis.com/privacy · Terms: https://spinosis.com/terms
+Help: https://support.ekofi.com/spinosis · Privacy: https://spinosis.com/privacy · Terms: https://spinosis.com/terms
