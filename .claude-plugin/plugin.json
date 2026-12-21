@@ -1,0 +1,23 @@
+{
+  "name": "spinosis",
+  "displayName": "Spinosis",
+  "version": "1.0.0",
+  "description": "Run onboarding and paywall experiments for your mobile subscription app from Claude Code: read results, create tests, approve the Spinosis agent's challengers and ask what to test next. Measured in subscription revenue.",
+  "author": { "name": "Spinosis", "url": "https://spinosis.com" },
+  "homepage": "https://spinosis.com",
+  "repository": "https://github.com/ekofi/spinosis-plugin",
+  "license": "MIT",
+  "keywords": ["experiments", "ab-testing", "onboarding", "paywall", "revenuecat", "mobile", "subscriptions"],
+  "documentationUrl": "https://spinosis.com/docs",
+  "privacyPolicyUrl": "https://spinosis.com/privacy",
+  "termsOfServiceUrl": "https://spinosis.com/terms",
+  "userConfig": {
+    "spinosis_agent_key": {
+      "type": "string",
+      "title": "Spinosis agent key",
+      "description": "Secret agent key from spinosis.com → Settings → Agent access (starts with spn_agent_). Not the SDK key.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

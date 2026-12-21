@@ -1,0 +1,15 @@
+{
+  "name": "spinosis",
+  "description": "Spinosis plugins for running mobile onboarding and paywall experiments from Claude Code.",
+  "owner": {
+    "name": "Spinosis",
+    "url": "https://spinosis.com"
+  },
+  "plugins": [
+    {
+      "name": "spinosis",
+      "source": "./",
+      "description": "Run onboarding and paywall experiments for your mobile subscription app, measured in subscription revenue."
+    }
+  ]
+}
