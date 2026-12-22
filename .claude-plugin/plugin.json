@@ -1,7 +1,7 @@
 {
   "name": "spinosis",
   "displayName": "Spinosis",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Run onboarding and paywall experiments for your mobile subscription app from Claude Code: read results, create tests, approve the Spinosis agent's challengers and ask what to test next. Measured in subscription revenue.",
   "author": {
     "name": "Spinosis",
@@ -27,7 +27,7 @@
     "spinosis_agent_key": {
       "type": "string",
       "title": "Spinosis agent key",
-      "description": "Secret agent key from spinosis.com → Settings → Agent access (starts with spn_agent_). Not the SDK key.",
+      "description": "Secret agent key from the Spinosis dashboard, under Settings, then Agent access. It starts with spn_agent_. Not the SDK key.",
       "sensitive": true,
       "required": true
     }

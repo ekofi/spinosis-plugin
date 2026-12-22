@@ -1,11 +1,11 @@
 ---
 name: run-experiments
-description: Use when the user wants to test, A/B test or experiment on a mobile app's onboarding, welcome screen, paywall, RevenueCat offering or onboarding screen order, asks how an experiment or variant is doing, or asks what to test next. Covers wiring the Spinosis SDK into a React Native or iOS app and running experiments through the spinosis MCP tools.
+description: Use when the user wants to test, A/B test or experiment on a mobile app's onboarding, welcome screen, paywall, RevenueCat offering or onboarding screen order, asks how an experiment or variant is doing, or asks what to test next. Covers reading the Spinosis assignment in a React Native or iOS app and running experiments through the spinosis tools.
 ---
 
 # Running experiments with Spinosis
 
-Spinosis runs onboarding and paywall experiments for mobile subscription apps and scores them on revenue per exposed user (from RevenueCat). Its own agent shifts new-user traffic toward the leader every hour, holds back challengers that earn clearly less than the control, drafts new challengers and suggests the next test. The `spinosis` MCP tools let you do the same work from here.
+Spinosis runs onboarding and paywall experiments for mobile subscription apps and scores them on revenue per exposed user (from RevenueCat). Its own agent shifts new-user traffic toward the leader every hour, holds back challengers that earn clearly less than the control, drafts new challengers and suggests the next test. The `spinosis` tools let you do the same work from here.
 
 ## Before changing anything
 
@@ -13,7 +13,7 @@ Spinosis runs onboarding and paywall experiments for mobile subscription apps an
 2. Quote numbers exactly as the tools return them. Do not recompute rates, lifts or significance yourself.
 3. If `enough_data` is false, say the experiment is still collecting data. Do not call a winner.
 
-## Wiring an experiment into the app
+## Reading the assignment in the app
 
 The app decides what each variant looks like by reading the assignment payload. A variant can only change what the app reads:
 
@@ -23,15 +23,14 @@ The app decides what each variant looks like by reading the assignment payload. 
 | `offering` | RevenueCat offering identifier to show on the paywall |
 | `screens` | Onboarding screen ids, in order; skip unknown ids |
 
-This skill does not install anything. If the app does not use the Spinosis SDK yet, tell the user and let them add it themselves (React Native: `@spinosis/react-native` 0.3.0 or later; iOS: the Spinosis Swift package 1.2.0 or later, as described in their Spinosis dashboard). Do not add the dependency, run a package manager or change project settings on your own.
+If the app does not use the Spinosis SDK yet, stop and tell the user to add it by following the setup steps in their Spinosis dashboard. Do not add it yourself.
 
 Once the SDK is in the app:
 
-- React Native: `const assignment = await Spinosis.getAssignment("<experiment_key>", { fallback: "control", timeout: 1500 }); const { headline, subtitle, offering, screens } = Spinosis.readPayload(assignment);`
-- iOS: `let assignment = await Spinosis.getAssignment("<experiment_key>", fallback: "control", timeout: 1.5)`, then `assignment.headline`, `assignment.offering`, `assignment.screens`.
+- Ask Spinosis for the assignment of the experiment key, with `control` as the fallback and a timeout of about one and a half seconds. In React Native, pass the assignment to `Spinosis.readPayload` to get the payload keys. In iOS, the assignment exposes them as properties.
 - Always keep the app's built-in value when a key is missing, and never block onboarding on Spinosis.
 - Track `welcome_viewed`, `welcome_cta`, `onboarding_completed` (and `trial_started` if the app has a trial) with `Spinosis.track`.
-- The Spinosis userId must equal the RevenueCat App User ID, or revenue cannot be attributed.
+- The Spinosis user id must equal the RevenueCat App User ID, or revenue cannot be attributed.
 - Show the user the code changes before making them.
 
 Wire the code first, then create the experiment with `create_experiment` using the same `experiment_key`. The first variant is the control.
@@ -50,9 +49,9 @@ Wire the code first, then create the experiment with `create_experiment` using t
 
 ## Choosing the next test
 
-Call `suggest_next_tests` (add `refresh: true` to draft new ideas; this replaces the waiting ones). Each idea names the funnel step it targets and the lever to use. Check that the app already reads that lever before proposing it, and wire it if not.
+Call `suggest_next_tests` (set `refresh` to true to draft new ideas; this replaces the waiting ones). Each idea names the funnel step it targets and the lever to use. Check that the app already reads that lever before proposing it, and wire it if not.
 
 ## Errors
 
-- "Missing agent key" or "Invalid agent key": the user needs to create a key in the Spinosis dashboard (Settings → Agent access) and set it in the plugin configuration.
+- "Missing agent key" or "Invalid agent key": the user needs to create a key in the Spinosis dashboard (Settings, then Agent access) and enter it in the plugin's settings.
 - "Subscription required": the project's Spinosis subscription is inactive.
