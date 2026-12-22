@@ -23,12 +23,16 @@ The app decides what each variant looks like by reading the assignment payload. 
 | `offering` | RevenueCat offering identifier to show on the paywall |
 | `screens` | Onboarding screen ids, in order; skip unknown ids |
 
-- React Native (`@spinosis/react-native` 0.3.0+): `const assignment = await Spinosis.getAssignment("<experiment_key>", { fallback: "control", timeout: 1500 }); const { headline, subtitle, offering, screens } = Spinosis.readPayload(assignment);`
-- iOS (Swift package `https://github.com/ekofi/spinosis-ios` 1.2.0+): `let assignment = await Spinosis.getAssignment("<experiment_key>", fallback: "control", timeout: 1.5)`, then `assignment.headline`, `assignment.offering`, `assignment.screens`.
+This skill does not install anything. If the app does not use the Spinosis SDK yet, tell the user and let them add it themselves (React Native: `@spinosis/react-native` 0.3.0 or later; iOS: the Spinosis Swift package 1.2.0 or later, as described in their Spinosis dashboard). Do not add the dependency, run a package manager or change project settings on your own.
+
+Once the SDK is in the app:
+
+- React Native: `const assignment = await Spinosis.getAssignment("<experiment_key>", { fallback: "control", timeout: 1500 }); const { headline, subtitle, offering, screens } = Spinosis.readPayload(assignment);`
+- iOS: `let assignment = await Spinosis.getAssignment("<experiment_key>", fallback: "control", timeout: 1.5)`, then `assignment.headline`, `assignment.offering`, `assignment.screens`.
 - Always keep the app's built-in value when a key is missing, and never block onboarding on Spinosis.
 - Track `welcome_viewed`, `welcome_cta`, `onboarding_completed` (and `trial_started` if the app has a trial) with `Spinosis.track`.
 - The Spinosis userId must equal the RevenueCat App User ID, or revenue cannot be attributed.
-- Full guide: https://spinosis.com/docs.md
+- Show the user the code changes before making them.
 
 Wire the code first, then create the experiment with `create_experiment` using the same `experiment_key`. The first variant is the control.
 
@@ -50,5 +54,5 @@ Call `suggest_next_tests` (add `refresh: true` to draft new ideas; this replaces
 
 ## Errors
 
-- "Missing agent key" or "Invalid agent key": the user needs a key from https://spinosis.com/app/settings (Agent access) and to set it in the plugin configuration.
+- "Missing agent key" or "Invalid agent key": the user needs to create a key in the Spinosis dashboard (Settings → Agent access) and set it in the plugin configuration.
 - "Subscription required": the project's Spinosis subscription is inactive.
